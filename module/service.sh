@@ -79,6 +79,8 @@ fi
 
 HTTPS_PROXY="$TS_PROXY" \
 HTTP_PROXY="$TS_PROXY" \
+SSL_CERT_DIR=/system/etc/security/cacerts \
+RESOLV_CONF=/data/local/tmp/resolv.conf \
 nohup "$TS_DIR/bin/tailscaled" \
   --tun=tailscale0 \
   --state="$TS_DIR/state/tailscaled.state" \
