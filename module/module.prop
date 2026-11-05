@@ -3,4 +3,4 @@ name=Tailscale Root
 version=v0.3.0
 versionCode=3
 author=Lxns
-description=Standalone root tailscaled with WebUI, one-tap Action toggle, and svm_guard watchdog. Coexists with sing-box eBPF. Config: /data/adb/tailscale/env
+description=Standalone root tailscaled with WebUI, one-tap Action toggle, and svm_guard watchdog. Coexists with tproxy/eBPF proxy modules. Config: /data/adb/tailscale/env

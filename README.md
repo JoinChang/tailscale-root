@@ -72,9 +72,9 @@ cp dist/index.html ../module/webroot/index.html
 
 The module automatically updates its description in KernelSU Manager every 30 seconds:
 
-- `✅ 已连接 | hostname | 100.x.x.x | N 个在线 | vX.Y.Z`
-- `⚠️ 需要登录 | vX.Y.Z`
-- `❌ 未运行`
+- `✅ Connected | hostname | 100.x.x.x | N peers online | vX.Y.Z`
+- `⚠️ Login required | vX.Y.Z`
+- `❌ Not running`
 
 ## License
 

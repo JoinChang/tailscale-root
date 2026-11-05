@@ -4,9 +4,9 @@ TS="$TS_DIR/bin/tailscale"
 PROP=/data/adb/modules/tailscale_root/module.prop
 
 if [ ! -x "$TS" ]; then
-  desc="❌ 未安装"
+  desc="❌ Not installed"
 elif ! pidof tailscaled >/dev/null 2>&1; then
-  desc="❌ 未运行"
+  desc="❌ Not running"
 else
   ver=$($TS --version 2>/dev/null | head -1)
   line=$($TS --socket="$TS_DIR/sock" status 2>/dev/null | head -1)
@@ -14,11 +14,11 @@ else
     ip=$(echo "$line" | awk '{print $1}')
     host=$(echo "$line" | awk '{print $2}')
     online=$($TS --socket="$TS_DIR/sock" status --json 2>/dev/null | grep -c '"Online": true')
-    desc="✅ 已连接 | $host | $ip | ${online} 个在线 | v$ver"
+    desc="✅ Connected | $host | $ip | ${online} peers online | v$ver"
   elif echo "$line" | grep -qi "logged out\|NeedsLogin\|not logged"; then
-    desc="⚠️ 需要登录 | v$ver"
+    desc="⚠️ Login required | v$ver"
   else
-    desc="🔄 启动中 | v$ver"
+    desc="🔄 Starting | v$ver"
   fi
 fi
 sed -i "s#^description=.*#description=$desc#" "$PROP"

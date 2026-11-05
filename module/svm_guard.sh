@@ -163,7 +163,7 @@ ensure_main_default_route() {
   # If main has no default, fwmark-ed packets get "network is unreachable".
   ip -4 route show table main | grep -q '^default ' && return 0
   # Find the current bearer interface's gateway
-  bearer_gw=$(ip -4 route show table all | sed -n 's/^default via \([0-9.]*\) dev \(rmnet_data[0-9]*\).*/\1 \2/p' | head -1)
+  bearer_gw=$(ip -4 route show table all | sed -n 's/^default via \([0-9.]*\) dev \([^ ]*\).*/\1 \2/p' | head -1)
   [ -n "$bearer_gw" ] || return 0
   gw=$(echo "$bearer_gw" | awk '{print $1}')
   dev=$(echo "$bearer_gw" | awk '{print $2}')
@@ -180,7 +180,7 @@ ensure_dns_redirect() {
 
 ensure_resolv_conf() {
   [ -f /data/local/tmp/resolv.conf ] && return 0
-  echo "nameserver 223.5.5.5" > /data/local/tmp/resolv.conf
+  echo "nameserver 1.1.1.1" > /data/local/tmp/resolv.conf
 }
 
 ensure_coloros_guard() {
@@ -202,12 +202,14 @@ while :; do
   [ "$(cat $SVM 2>/dev/null)" = "1" ] && echo 0 > $SVM
   repair_wifi_default_route
   ensure_main_default_route
-  ensure_dns_redirect
   ensure_resolv_conf
-  ensure_coloros_guard
-  check_singbox_interface
-  check_singbox_ebpf
-  cleanup_stale_iptables
+  if [ -d /data/adb/box ]; then
+    ensure_dns_redirect
+    ensure_coloros_guard
+    check_singbox_interface
+    check_singbox_ebpf
+    cleanup_stale_iptables
+  fi
 
   TS_WAKELOCK=1; [ -f "$TS_DIR/env" ] && . "$TS_DIR/env"
 

@@ -33,8 +33,7 @@ ensure_svm_guard() {
 # ---- user config (/data/adb/tailscale/env) ----
 TS_PROXY=""; TS_PORT="41641"; TS_HOSTNAME=""
 [ -f "$TS_DIR/env" ] && . "$TS_DIR/env"
-# disabled: eBPF handles proxying transparently
-# [ -z "$TS_PROXY" ] && [ -d /data/adb/box ] && TS_PROXY="http://127.0.0.1:7890"
+# Set TS_PROXY in env if a local proxy is available
 
 [ -x "$TS_DIR/bin/tailscaled" ] || exit 0
 
